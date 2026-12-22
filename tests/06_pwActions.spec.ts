@@ -48,7 +48,7 @@ test('Radio Button Actions Test', async ({ page }) => {
 
 /* -------------------- Check Boxes --------------------*/
 
-test.only('Checkbox Actions Test', async ({ page }) => {
+test('Checkbox Actions Test', async ({ page }) => {
 
     await page.goto("https://testautomationpractice.blogspot.com/");
 

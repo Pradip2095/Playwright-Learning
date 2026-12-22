@@ -43,7 +43,7 @@ await page.waitForTimeout(3000);
 })
 
 
-test.only('Myntra: Autosuggestion dropdown test', async({page})=>{
+test('Myntra: Autosuggestion dropdown test', async({page})=>{
 
     //Open login page
     await page.goto("https://www.myntra.com/");

@@ -44,7 +44,7 @@ test('Job Title: Bootstrap dropdown test', async ({ page }) => {
 
 
 
-test.only('Employment Status: Bootstrap dropdown test', async ({ page }) => {
+test('Employment Status: Bootstrap dropdown test', async ({ page }) => {
 
     //Open login page
     await page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
