@@ -5,10 +5,10 @@ test('Multi select dropdown', async ({ page }) => {
     await page.goto("https://testautomationpractice.blogspot.com/");
 
     // 1. Select option from the dropdown (4 ways)
-    //await page.locator('#colors').selectOption(['Red', 'Blue', 'Green']);
-    //await page.locator('#colors').selectOption(['red', 'blue', 'green']);
-    //await page.locator('#colors').selectOption([{label:'Red'}, {label:'Blue'}, {label:'Yellow'}]);
-    await page.locator('#colors').selectOption([{index: 1}, {index: 3}, {index: 5}]);
+    //await page.locator('#colors').selectOption(['Red', 'Blue', 'Green']); //visible text
+    //await page.locator('#colors').selectOption(['red', 'blue', 'green']); // by value attribute
+    //await page.locator('#colors').selectOption([{label:'Red'}, {label:'Blue'}, {label:'Yellow'}]); //by label
+    await page.locator('#colors').selectOption([{index: 1}, {index: 3}, {index: 5}]); //by index
 
     //2. check number of options present in the dropdown
     const allOptions = page.locator('select#colors>option');

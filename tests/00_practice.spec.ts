@@ -1,35 +1,44 @@
-import{test, expect, Locator} from '@playwright/test';
+import { test, expect, Locator } from '@playwright/test';
 
-test('locator practice test' , async ({page})=>{
+test('Dropdown practice test', async ({ page }) => {
 
+    //1. Navigate to webpage
+    await page.goto("https://bstackdemo.com/");
 
-    ///1.page.getByAltText();
-   /*await page.goto("https://www.makemytrip.com/");
-    const logo:Locator = page.getByAltText("Make My Trip");
-    await logo.click();
-
-    //2. page.getByText();
-    await expect(page.getByText("List Your Property")).toBeVisible();
-
-    //3. page.getByRole();
-    await expect (page.getByRole("button", {name: 'Search'})).toBeVisible();
-    await page.getByRole("button", {name:'Search'}).click();
-
-    //4. page.getByLabel();
-    await expect (page.getByLabel("tripType")).toBeVisible();*/
+    //2. Interact with the order by dropdown
+    const dropdown: Locator = page.locator("div.sort>select");
+    await expect(dropdown).toBeVisible();
+    await expect(dropdown).toBeEnabled();
+    await dropdown.selectOption('Lowest to highest');
 
 
-    await page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
-    await page.getByPlaceholder("Username").fill("Admin");
-    await page.getByPlaceholder("Password").fill("admin123");
-    await page.getByRole("button",{name:'Login'}).click();
-    await page.waitForTimeout(2000);
+    //3.Retrive and print product information
+    const allPrices: Locator = page.locator('div.val>b');
+    const allProdName: Locator = page.locator("p.shelf-item__title");
 
-    await page.locator("//li[1]//a[1]//span[1]").click();
+    await expect(allPrices.first()).toBeVisible();
+    const allProdPricesCount = await allPrices.count();
 
-    await page.getByPlaceholder("Type for hints...").fill("John");
-    await page.getByRole("button", {name:'Reset'}).click();
+    await expect(allProdName.first()).toBeVisible();
+    const allProdNamesCount = await allProdName.count();
+
+    expect(allProdPricesCount).toEqual(allProdNamesCount);
+
+    const productPriceText: string[] = await allPrices.allTextContents();
+    const productNameText: string[] = await allProdName.allTextContents();
+    console.log(productNameText);
+    console.log(productPriceText);
+
+    for(const i in productNameText){
+        console.log(productNameText[i], " = ", productPriceText[i]);
+    }
 
 
+    //4. Identify and print the lowest priced product
+    console.log("Lowest Price Product: ", await allProdName.first().textContent(), " = " , await allPrices.first().textContent());
 
+    //5. In=dentify and pring highest priced product
+    console.log("Highest Price Product: ", await allProdName.last().textContent(), " = " , await allPrices.last().textContent());
+
+    await page.waitForTimeout(5000);
 })
