@@ -99,11 +99,11 @@ test('practice date picket test', async ({ page }) => {
 })
 
 
-test('start date and end date picker', async ({ page }) => {
+test.only('start date and end date picker', async ({ page }) => {
 
     await page.goto("https://www.dummyticket.com/dummy-ticket-for-visa-application/");
 
-    await page.locator("//input[@id='product_549']").click();
+    await page.locator("#product_549").click();
 
     await page.locator("#travname").fill("paaardippp");
     await page.locator("#travlastname").fill("Rooccckkstar");

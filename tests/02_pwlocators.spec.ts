@@ -10,14 +10,17 @@
 
 */
 
-import{test, expect, Locator} from '@playwright/test';
+import { test, expect, Locator } from '@playwright/test';
 
-test('locators in playright', async({page})=>{
+test('locators in playright', async ({ page }) => {
 
     //1.page.getByAltText() - to locate an element, usually image, by its text alternative.
 
-    await page.goto("https://www.makemytrip.com/");
-    const logo:Locator = page.getByAltText("Make My Trip");
+    await page.goto("https://www.makemytrip.com/", {
+        waitUntil: "domcontentloaded",
+        timeout: 60_000,
+    });
+    const logo: Locator = page.getByAltText("Make My Trip");
     await expect(logo).toBeVisible();
 
 
