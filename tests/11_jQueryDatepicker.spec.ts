@@ -99,7 +99,7 @@ test('practice date picket test', async ({ page }) => {
 })
 
 
-test.only('start date and end date picker', async ({ page }) => {
+test('start date and end date picker', async ({ page }) => {
 
     await page.goto("https://www.dummyticket.com/dummy-ticket-for-visa-application/");
 
@@ -128,10 +128,6 @@ test.only('start date and end date picker', async ({ page }) => {
     }
 
 
-
-
     await page.waitForTimeout(3000);
-
-
 
 })

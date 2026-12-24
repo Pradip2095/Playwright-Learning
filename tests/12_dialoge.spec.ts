@@ -48,7 +48,7 @@ test("Confirm dialoge", async ({ page }) => {
 
 
 /*--------------Prompt Alert---------------*/
-test.only("Prompt dialoge", async ({ page }) => {
+test("Prompt dialoge", async ({ page }) => {
 
     await page.goto("https://testautomationpractice.blogspot.com/");
 

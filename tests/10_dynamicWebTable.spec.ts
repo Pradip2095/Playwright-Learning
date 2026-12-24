@@ -42,7 +42,7 @@ test('Dynamic Web Table Test', async ({ page }) => {
 })
 
 
-test.only('Dynamic Web Table Practice Test', async ({ page }) => {
+test('Dynamic Web Table Practice Test', async ({ page }) => {
 
     await page.goto("https://testautomationpractice.blogspot.com/");
     const table: Locator = page.locator("table#taskTable>tbody");

@@ -2,34 +2,52 @@ import { test, expect } from "@playwright/test";
 
 test('frame demo', async ({ page }) => {
 
-    await page.goto("https://ui.vision/demo/iframes");
+    await page.goto("https://ui.vision/demo/webtest/frames/");
 
     // check number of frmaes present
     const frames = page.frames();
     console.log("Number of frames on this page: ", frames.length);
 
     //get the frame
-    const frame = page.frame({url:"https://docs.google.com/forms/u/0/d/e/1FAIpQLScP-K8zi-9ar0MCq93D3VIFhegSNPveBfdLqiMfTYR9Q1iSKQ/formResponse?embedded=true"});
+    /*const frame1 = page.frame({ url: "https://ui.vision/demo/webtest/frames/frame_1" });
 
-    if (frame) {
-        const radio = await frame.locator("div[role='radio'][aria-label='I am a human']");
-        await radio.check();
-        await expect(radio).toBeChecked();
-
+    if (frame1) {
+        await frame1.locator("[name='mytext1']").fill("John");
         //or
-        //frame.fill("input[type='text']", "Hello");
-    }else{
+        //frame.fill("[name='mytext1']", "Hello");
+    } else {
         console.log("No frame present...");
-    }
-    
+    }*/
+
 
     //Approach-2: Using page.frameLocator()
+    const input = page.frameLocator("[src='frame_1.html']").locator("[name='mytext1']");
+    await input.fill("John");
 
-    const webTestingCheckbox = page.frameLocator("(//div[@class='span12']//iframe)[1]").locator("[aria-label='Web Testing']");
-    await webTestingCheckbox.check();
-    await expect(webTestingCheckbox).toBeChecked();
+    await page.waitForTimeout(3000);
+
+})
 
 
-await page.waitForTimeout(3000);
+test('Inner/child frame demo', async ({ page }) => {
+
+    await page.goto("https://ui.vision/demo/webtest/frames/");
+
+    const frame3 = page.frame({ url: 'https://ui.vision/demo/webtest/frames/frame_3' });
+    if (frame3) {
+
+        await frame3.locator("[name='mytext3']").fill("Hello");
+        const childFrames = frame3.childFrames();
+        console.log("Number of child frames: ", childFrames.length);
+
+       const radio = childFrames[0].getByLabel("I am a human");
+       await radio.check();
+       await expect(radio).toBeChecked();
+    }
+    else {
+        console.log("No frame3 present...");
+    }
+
+    await page.waitForTimeout(3000);
 
 })
