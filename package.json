@@ -9,6 +9,10 @@
   "license": "ISC",
   "devDependencies": {
     "@playwright/test": "^1.66.1",
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "csv-parse": "^7.0.3"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
   }
 }
